@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_turtle_core;
 
 import std;
 
