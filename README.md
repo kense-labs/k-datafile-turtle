@@ -1,6 +1,6 @@
 # k-datafile-turtle
 
-K1934 · 语义图文本 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1934 · 语义图文本 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 W3C Turtle (.ttl) 语义图文本解析器，逐条解析 <s> <p> <o> . 三元组并在截断或缺少终止句点时报告最后成功读取位置。
 
@@ -11,7 +11,7 @@ W3C Turtle (.ttl) 语义图文本解析器，逐条解析 <s> <p> <o> . 三元�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import datafile_turtle;`：
 
 ```sh
-k add kense-labs/k-datafile-turtle --version "^0.1.0"
+k add kense-labs/k-datafile-turtle --version "^0.1.1"
 k lock
 k audit
 ```
