@@ -2,19 +2,22 @@ namespace datafile_turtle_core;
 
 import std;
 
-fn skip_ws(s: const u8[:], pos: i64&) {
-    while pos < s.len && (s[pos] == 32 || s[pos] == 9 || s[pos] == 10 || s[pos] == 13) {
-        pos += 1;
+inline fn skip_ws(s: const u8[:], pos: i64&) {
+    var p = pos;
+    while p >= 0 && p < s.len && (s[p] == 32 || s[p] == 9 || s[p] == 10 || s[p] == 13) {
+        p += 1;
     }
+    pos = p;
 }
 
-fn read_iri(s: const u8[:], pos: i64&) -> bool {
+inline fn read_iri(s: const u8[:], pos: i64&) -> bool {
     skip_ws(s, pos);
-    if pos >= s.len || s[pos] != 60 { return false; } // '<'
-    pos += 1;
-    let start = pos;
-    while pos < s.len && s[pos] != 62 { pos += 1; } // '>'
-    if pos >= s.len || pos == start { return false; }
-    pos += 1;
+    var p = pos;
+    if p < 0 || p >= s.len || s[p] != 60 { return false; } // '<'
+    p += 1;
+    let start = p;
+    while p < s.len && s[p] != 62 { p += 1; } // '>'
+    if p >= s.len || p == start { pos = p; return false; }
+    pos = p + 1;
     return true;
 }

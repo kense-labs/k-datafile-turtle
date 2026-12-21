@@ -10,14 +10,14 @@ struct TurtleResult {
     last_good_offset: i64  = 0,
 }
 
-fn turtle_diagnostic(rc: i64) -> const u8[:] {
+inline fn turtle_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_turtle_document"; }
     if rc == 2 { return "malformed_or_truncated_iri_term"; }
     return "missing_triple_terminating_dot";
 }
 
-fn parse_triples(src: const u8[:]) -> TurtleResult {
+inline fn parse_triples(src: const u8[:]) -> TurtleResult {
     var pos:       i64 = 0;
     var count:     i64 = 0;
     var last_good: i64 = 0;
@@ -30,6 +30,7 @@ fn parse_triples(src: const u8[:]) -> TurtleResult {
             return TurtleResult { ok: false, rc: 2, triple_count: count, last_good_offset: last_good };
         }
         datafile_turtle_core::skip_ws(src, pos);
+        pos = if pos >= 0 { pos } else { 0 };
         if pos >= src.len || src[pos] != 46 {
             return TurtleResult { ok: false, rc: 3, triple_count: count, last_good_offset: last_good };
         }
